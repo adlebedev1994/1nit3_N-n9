@@ -1,0 +1,54 @@
+<script>
+autotypingText( {
+	typingSpeed: 50,       // скорость печатания
+	switchTimeout: 2000,   // время ожидания перед переключением между элементами
+	element: document.getElementById( 'Ticker' ),
+	} )
+
+/**
+ * Печатание текста - Тиккер
+ * @param {object} args
+ */
+function autotypingText( args ){
+
+	let itemCount = Number( args.data.length );
+	let curItemIndex = -1;
+	let currentLength = 0;
+	let theText = '';
+
+	runTheTicker();
+
+	function runTheTicker(){
+		let theHold
+
+		// Переход к следующему элементу
+		if( currentLength === 0 ){
+			curItemIndex++;
+			curItemIndex = curItemIndex % itemCount;
+			theText = args.data[curItemIndex].text.replace( /"/g, '-' );
+			args.element.href = args.data[curItemIndex].url;
+		}
+
+		// Располагаем текущий текст в анкор с печатанием
+		args.element.innerHTML = theText.substring( 0, currentLength ) + znak();
+
+		// Преобразуем длину для подстроки и определяем таймер
+		if( currentLength !== theText.length ){
+			currentLength++;
+			theHold = args.typingSpeed;
+		}
+		else{
+			currentLength = 0;
+			theHold = args.switchTimeout;
+		}
+
+		// Повторяем цикл с учетом задержки
+		setTimeout( runTheTicker, theHold );
+	}
+
+	function znak(){
+		return ( currentLength === theText.length ) ? '' : '|';
+	}
+
+}
+</script>
