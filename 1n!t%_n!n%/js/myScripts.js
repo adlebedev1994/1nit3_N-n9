@@ -1,5 +1,3 @@
-document.body.innerHTML += "<		--		Mr. Robot";
-
 const letters = split(animatable)
 setTimeout(() => letters.forEach(span => span.style.opacity = 1), 0)
 
